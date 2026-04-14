@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | SMF GYM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-layout {
+            display: flex;
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info h2 {
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-form-container {
+            flex: 1.5;
+            background-color: var(--secondary-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--tertiary-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .map-container {
+            margin-top: 4rem;
+            width: 100%;
+            height: 400px;
+            background-color: var(--tertiary-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            .contact-layout {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+            <nav class="navbar">
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="gym.html">Memberships</a>
+            <a href="store.html">Supplements</a>
+            <a href="trainers.html">Trainers</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <a href="index.html" class="nav-brand" style="text-align: center; line-height: 1.2;">
+            <div style="font-size: 1.5rem;">SMF GYM & SUPPLEMENTS</div>
+            <div style="font-size: 0.8rem; color: var(--accent-color); font-weight: 500; letter-spacing: 1px;">SRI BABU POWER LIFTING ACADEMY</div>
+        </a>
+
+        <div class="nav-icons" style="min-width: 80px; justify-content: flex-end;">
+            <a href="cart.html" class="cart-icon-wrapper" title="Cart">
+                🛒
+                <span class="cart-count" id="cart-badge">0</span>
+            </a>
+            <div class="hamburger" id="hamburger">☰</div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main>
+        <h1 class="section-title">Meet The Elite</h1>
+        <p style="text-align:center; color:var(--text-muted); max-width:600px; margin:0 auto 3rem;">Our trainers are IFBB Pro certified and specialized in various disciplines to push you past your limits.</p>
+        <div class="product-grid">
+            <div class="product-card" style="cursor: default;">
+                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Trainer" class="product-card-img" style="height:350px; object-position: top;">
+                <div class="product-card-body" style="text-align: center;">
+                    <h3 class="product-title" style="font-size: 1.5rem; margin-bottom: 0.2rem;">Marcus "The Mountain"</h3>
+                    <span class="product-category" style="color: var(--accent-color); margin-bottom: 1rem;">Head Powerlifting Coach</span>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Specializes in pure raw strength, 1RM breaking, and strongman mechanics.</p>
+                </div>
+            </div>
+            <div class="product-card" style="cursor: default;">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Trainer" class="product-card-img" style="height:350px; object-position: top;">
+                <div class="product-card-body" style="text-align: center;">
+                    <h3 class="product-title" style="font-size: 1.5rem; margin-bottom: 0.2rem;">Sarah Jenkins</h3>
+                    <span class="product-category" style="color: var(--accent-color); margin-bottom: 1rem;">Elite HIIT Specialist</span>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Expert in explosive agility, cardio conditioning, and lean muscle building.</p>
+                </div>
+            </div>
+            <div class="product-card" style="cursor: default;">
+                <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Trainer" class="product-card-img" style="height:350px; object-position: top;">
+                <div class="product-card-body" style="text-align: center;">
+                    <h3 class="product-title" style="font-size: 1.5rem; margin-bottom: 0.2rem;">David Chen</h3>
+                    <span class="product-category" style="color: var(--accent-color); margin-bottom: 1rem;">IFBB Pro Bodybuilder</span>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Master of hypertrophy, advanced macro dieting, and stage preparation.</p>
+                </div>
+            </div>
+        </div>
+</main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 SMF Gym & Supplements. All Rights Reserved.</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+    <script>
+        function submitForm() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && message) {
+                showToast('✉️ Thank you for reaching out, ' + name + '! We will get back to you soon.');
+                document.getElementById('contact-form').reset();
+            } else {
+                showToast('⚠️ Please fill out all required fields.');
+            }
+        }
+    </script>
+</body>
+
+</html>

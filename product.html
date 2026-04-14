@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | SMF Supplements</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .product-detail-layout {
+            display: flex;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: var(--secondary-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .product-image-container {
+            flex: 1;
+            /* Amazon style image area */
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image-container img {
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+
+        .product-info-container {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .breadcrumb {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .breadcrumb a {
+            color: var(--accent-color);
+        }
+
+        .pd-title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pd-rating {
+            font-size: 1.2rem;
+            color: #fbbf24;
+            margin-bottom: 1.5rem;
+        }
+
+        .pd-rating span {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-left: 10px;
+        }
+
+        .pd-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+        }
+
+        .pd-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+        }
+
+        .features-list {
+            margin-bottom: 2rem;
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .features-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .action-area {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .qty-input {
+            width: 80px;
+            padding: 0.8rem;
+            background-color: var(--tertiary-bg);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            border-radius: 4px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        #add-btn {
+            flex: 1;
+            padding: 1rem;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 900px) {
+            .product-detail-layout {
+                flex-direction: column;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+            <nav class="navbar">
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="gym.html">Memberships</a>
+            <a href="store.html">Supplements</a>
+            <a href="trainers.html">Trainers</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <a href="index.html" class="nav-brand" style="text-align: center; line-height: 1.2;">
+            <div style="font-size: 1.5rem;">SMF GYM & SUPPLEMENTS</div>
+            <div style="font-size: 0.8rem; color: var(--accent-color); font-weight: 500; letter-spacing: 1px;">SRI BABU POWER LIFTING ACADEMY</div>
+        </a>
+
+        <div class="nav-icons" style="min-width: 80px; justify-content: flex-end;">
+            <a href="cart.html" class="cart-icon-wrapper" title="Cart">
+                🛒
+                <span class="cart-count" id="cart-badge">0</span>
+            </a>
+            <div class="hamburger" id="hamburger">☰</div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main>
+        <div id="product-container">
+            <!-- Loading or injected via JS -->
+            <h2 style="text-align:center;">Loading product data...</h2>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 SMF Gym & Supplements. All Rights Reserved.</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const container = document.getElementById('product-container');
+
+            if (!productId) {
+                container.innerHTML = `<h2 style="text-align:center;">Product not found. <a href="store.html" style="color:var(--accent-color);">Go to Store</a></h2>`;
+                return;
+            }
+
+            const product = getProductById(productId);
+
+            if (!product) {
+                container.innerHTML = `<h2 style="text-align:center;">Product not found in database. <a href="store.html" style="color:var(--accent-color);">Go to Store</a></h2>`;
+                return;
+            }
+
+            // Update page title
+            document.title = `${product.name} | SMF Supplements`;
+
+            // Render product
+            container.innerHTML = `
+                <div class="product-detail-layout">
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info-container">
+                        <div class="breadcrumb">
+                            <a href="store.html">Store</a> > <a href="store.html" onclick="sessionStorage.setItem('pendingCat', '${product.category}')">${product.category}</a> > ${product.name}
+                        </div>
+                        
+                        <h1 class="pd-title">${product.name}</h1>
+                        
+                        <div class="pd-rating">
+                            ${generateStars(product.rating)} <span>${product.rating} (${product.reviews} reviews)</span>
+                        </div>
+                        
+                        <div class="pd-price">
+                            $${product.price.toFixed(2)}
+                        </div>
+                        
+                        <p class="pd-description">
+                            ${product.description}
+                        </p>
+                        
+                        <ul class="features-list">
+                            ${product.features.map(f => `<li>${f}</li>`).join('')}
+                        </ul>
+
+                        <div class="action-area">
+                            <input type="number" id="qty-input" class="qty-input" value="1" min="1" max="10">
+                            <button id="add-btn" class="btn" onclick="handleAdd()">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Custom add handler to read the input quantity
+            window.handleAdd = () => {
+                const qty = parseInt(document.getElementById('qty-input').value) || 1;
+                const btn = document.getElementById('add-btn');
+
+                addToCart(product.id, qty);
+
+                const oldText = btn.innerText;
+                btn.innerText = "Item Added to Cart!";
+                btn.style.backgroundColor = "#fff";
+                setTimeout(() => {
+                    btn.innerText = oldText;
+                    btn.style.backgroundColor = "";
+                }, 1500);
+            };
+
+            // Render Reviews Section
+            const reviewsContainer = document.createElement('div');
+            reviewsContainer.style.marginTop = '4rem';
+            reviewsContainer.style.borderTop = '1px solid var(--border-color)';
+            reviewsContainer.style.paddingTop = '2rem';
+            reviewsContainer.innerHTML = `
+                <h2 style="margin-bottom: 1.5rem;">Customer Reviews</h2>
+                
+                <div style="background:var(--secondary-bg); padding:1.5rem; border-radius:8px; border:1px solid var(--border-color); margin-bottom: 2rem;">
+                    <h3>Write a Review</h3>
+                    <div style="display:flex; flex-direction:column; gap:1rem; margin-top:1rem; max-width:500px;">
+                        <input type="text" id="rev-name" placeholder="Your Name" style="padding:0.8rem; border-radius:4px; border:1px solid var(--border-color); background:var(--tertiary-bg); color:#fff;">
+                        <select id="rev-rating" style="padding:0.8rem; border-radius:4px; border:1px solid var(--border-color); background:var(--tertiary-bg); color:#fff;">
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+                        <textarea id="rev-text" placeholder="Your experience with this product..." rows="4" style="padding:0.8rem; border-radius:4px; border:1px solid var(--border-color); background:var(--tertiary-bg); color:#fff; resize:vertical;"></textarea>
+                        <button class="btn" onclick="submitReview()">Submit Review</button>
+                    </div>
+                </div>
+
+                <div id="reviews-list"></div>
+            `;
+            document.querySelector('main').appendChild(reviewsContainer);
+
+            // Fetch and display reviews
+            window.renderReviewsList = () => {
+                const list = document.getElementById('reviews-list');
+                const savedRev = loadReviews(product.id);
+
+                if (savedRev.length === 0) {
+                    list.innerHTML = '<p style="color:var(--text-muted);">No reviews yet. Be the first to review this product!</p>';
+                    return;
+                }
+
+                list.innerHTML = savedRev.slice().reverse().map(r => `
+                    <div style="border-bottom:1px solid var(--border-color); padding-bottom:1rem; margin-bottom:1rem;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+                            <strong>${r.name}</strong>
+                            <span style="color:var(--text-muted); font-size:0.9rem;">${r.date}</span>
+                        </div>
+                        <div style="color:#fbbf24; margin-bottom:0.5rem;">${generateStars(r.rating)}</div>
+                        <p style="color:var(--text-muted);">${r.text}</p>
+                    </div>
+                `).join('');
+            };
+
+            window.submitReview = () => {
+                const name = document.getElementById('rev-name').value.trim();
+                const rating = document.getElementById('rev-rating').value;
+                const text = document.getElementById('rev-text').value.trim();
+
+                if (!name || !text) {
+                    showToast('⚠️ Please enter your name and review text.');
+                    return;
+                }
+
+                saveReview(product.id, name, rating, text);
+                document.getElementById('rev-name').value = '';
+                document.getElementById('rev-text').value = '';
+                renderReviewsList();
+            };
+
+            renderReviewsList();
+        });
+    </script>
+</body>
+
+</html>

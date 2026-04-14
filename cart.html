@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | SMF Supplements</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cart-layout {
+            display: flex;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cart-items-container {
+            flex: 2;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            gap: 1.5rem;
+        }
+
+        .cart-item-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+            background-color: var(--tertiary-bg);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cart-item-actions button {
+            background-color: var(--tertiary-bg);
+            color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        .cart-item-actions button:hover {
+            border-color: var(--accent-color);
+        }
+
+        .remove-btn {
+            color: var(--danger);
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.9rem;
+        }
+
+        .cart-summary {
+            flex: 1;
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 8px;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .summary-total {
+            font-size: 1.5rem;
+            font-weight: 800;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .cart-layout {
+                flex-direction: column;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+            <nav class="navbar">
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="gym.html">Memberships</a>
+            <a href="store.html">Supplements</a>
+            <a href="trainers.html">Trainers</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <a href="index.html" class="nav-brand" style="text-align: center; line-height: 1.2;">
+            <div style="font-size: 1.5rem;">SMF GYM & SUPPLEMENTS</div>
+            <div style="font-size: 0.8rem; color: var(--accent-color); font-weight: 500; letter-spacing: 1px;">SRI BABU POWER LIFTING ACADEMY</div>
+        </a>
+
+        <div class="nav-icons" style="min-width: 80px; justify-content: flex-end;">
+            <a href="cart.html" class="cart-icon-wrapper" title="Cart">
+                🛒
+                <span class="cart-count" id="cart-badge">0</span>
+            </a>
+            <div class="hamburger" id="hamburger">☰</div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main>
+        <h1 class="section-title">Shopping Cart</h1>
+
+        <div class="cart-layout" id="cart-layout">
+            <!-- Rendered via JS -->
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 SMF Gym & Supplements. All Rights Reserved.</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+    <script>
+        function renderCart() {
+            const container = document.getElementById('cart-layout');
+
+            if (!cart || cart.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; width: 100%;">
+                        <h2>Your cart is empty.</h2>
+                        <a href="store.html" class="btn" style="margin-top: 2rem;">Continue Shopping</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let subtotal = 0;
+
+            const itemsHtml = cart.map(item => {
+                subtotal += item.price * item.quantity;
+                return `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                        </div>
+                        <button class="remove-btn" onclick="removeItem(${item.id})">Remove</button>
+                    </div>
+                `;
+            }).join('');
+
+            const tax = subtotal * 0.08;
+            const total = subtotal + tax;
+
+            container.innerHTML = `
+                <div class="cart-items-container">
+                    ${itemsHtml}
+                </div>
+                <div class="cart-summary">
+                    <h3 style="margin-bottom: 2rem; border-bottom:1px solid #333; padding-bottom:1rem;">Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>$${subtotal.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Estimated Tax (8%)</span>
+                        <span>$${tax.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span style="color:var(--accent-color);">$${total.toFixed(2)}</span>
+                    </div>
+                    <button class="btn btn-block" style="margin-top:2rem;" onclick="checkout()">Proceed to Checkout</button>
+                </div>
+            `;
+        }
+
+        function updateQuantity(id, change) {
+            const index = cart.findIndex(i => i.id === id);
+            if (index !== -1) {
+                cart[index].quantity += change;
+                if (cart[index].quantity <= 0) {
+                    cart.splice(index, 1);
+                }
+                saveCart();
+                renderCart();
+            }
+        }
+
+        function removeItem(id) {
+            const index = cart.findIndex(i => i.id === id);
+            if (index !== -1) {
+                cart.splice(index, 1);
+                saveCart();
+                renderCart();
+            }
+        }
+
+        function checkout() {
+            showToast('✅ Thank you for shopping at SMF Supplements! This connects to a payment gateway in a real app.');
+            cart = [];
+            saveCart();
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+</body>
+
+</html>

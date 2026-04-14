@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creatine | SMF Supplements</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+            <nav class="navbar">
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="gym.html">Memberships</a>
+            <a href="store.html">Supplements</a>
+            <a href="trainers.html">Trainers</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <a href="index.html" class="nav-brand" style="text-align: center; line-height: 1.2;">
+            <div style="font-size: 1.5rem;">SMF GYM & SUPPLEMENTS</div>
+            <div style="font-size: 0.8rem; color: var(--accent-color); font-weight: 500; letter-spacing: 1px;">SRI BABU POWER LIFTING ACADEMY</div>
+        </a>
+
+        <div class="nav-icons" style="min-width: 80px; justify-content: flex-end;">
+            <a href="cart.html" class="cart-icon-wrapper" title="Cart">
+                🛒
+                <span class="cart-count" id="cart-badge">0</span>
+            </a>
+            <div class="hamburger" id="hamburger">☰</div>
+        </div>
+    </nav>
+    <main>
+        <div style="margin-bottom: 2rem;">
+            <a href="store.html" style="color:var(--text-muted);">&larr; Back to Categories</a>
+        </div>
+        <h1 class="section-title">Creatine</h1>
+        <div class="view-toggle">
+            <button id="btn-grid" class="toggle-btn active" onclick="toggleView('grid')">Grid View</button>
+            <button id="btn-list" class="toggle-btn" onclick="toggleView('list')">List View</button>
+        </div>
+        <div class="product-grid" id="main-product-grid"></div>
+    </main>
+    <footer>
+        <p>&copy; 2026 SMF Gym & Supplements. All Rights Reserved.</p>
+    </footer>
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => initCategoryPage('Creatine'));
+    </script>
+</body>
+
+</html>

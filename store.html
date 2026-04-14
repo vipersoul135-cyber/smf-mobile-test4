@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplement Categories | SMF GYM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .category-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background-color: var(--secondary-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(74, 222, 128, 0.1);
+        }
+
+        .category-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .category-card p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .category-card .btn {
+            pointer-events: none;
+            /* Let the card handle the click */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+            <nav class="navbar">
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="gym.html">Memberships</a>
+            <a href="store.html">Supplements</a>
+            <a href="trainers.html">Trainers</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <a href="index.html" class="nav-brand" style="text-align: center; line-height: 1.2;">
+            <div style="font-size: 1.5rem;">SMF GYM & SUPPLEMENTS</div>
+            <div style="font-size: 0.8rem; color: var(--accent-color); font-weight: 500; letter-spacing: 1px;">SRI BABU POWER LIFTING ACADEMY</div>
+        </a>
+
+        <div class="nav-icons" style="min-width: 80px; justify-content: flex-end;">
+            <a href="cart.html" class="cart-icon-wrapper" title="Cart">
+                🛒
+                <span class="cart-count" id="cart-badge">0</span>
+            </a>
+            <div class="hamburger" id="hamburger">☰</div>
+        </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <main>
+        <h1 class="section-title">Shop by Category</h1>
+        <p style="text-align:center; color:var(--text-muted); max-width:600px; margin:0 auto;">Browse our massive
+            inventory of 150+ products across 6 dedicated supplement categories.</p>
+
+        <div class="category-cards-grid">
+            <a href="whey.html" class="category-card">
+                <h2>Whey Protein</h2>
+                <p>25 premium blends for maximum muscle recovery.</p>
+                <div class="btn btn-secondary">Shop Whey</div>
+            </a>
+            <a href="creatine.html" class="category-card">
+                <h2>Creatine</h2>
+                <p>Boost your strength and power output.</p>
+                <div class="btn btn-secondary">Shop Creatine</div>
+            </a>
+            <a href="gainer.html" class="category-card">
+                <h2>Mass Gainer</h2>
+                <p>High-calorie formulas for serious bulking.</p>
+                <div class="btn btn-secondary">Shop Gainers</div>
+            </a>
+            <a href="preworkout.html" class="category-card">
+                <h2>Pre-Workout</h2>
+                <p>Explosive energy and focus for your lifting sessions.</p>
+                <div class="btn btn-secondary">Shop Pre-Workout</div>
+            </a>
+            <a href="bcaa.html" class="category-card">
+                <h2>BCAA</h2>
+                <p>Essential amino acids for endurance.</p>
+                <div class="btn btn-secondary">Shop BCAA</div>
+            </a>
+            <a href="equipment.html" class="category-card">
+                <h2>Equipment</h2>
+                <p>Belts, straps, wrappers, and gym bags.</p>
+                <div class="btn btn-secondary">Shop Equipment</div>
+            </a>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 SMF Gym & Supplements. All Rights Reserved.</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

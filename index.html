@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMF Gym & Supplements | Built for Greatness</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial,sans-serif;
+        }
+
+        body{
+            background:#111;
+            color:white;
+        }
+
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 40px;
+            background:#000;
+            position:relative;
+        }
+
+        .nav-brand{
+            text-decoration:none;
+            color:white;
+            text-align:center;
+            flex:1;
+        }
+
+        .nav-icons{
+            font-size:28px;
+            cursor:pointer;
+            display:flex;
+            gap:15px;
+            align-items:center;
+        }
+
+        .cart-icon{
+            display:none;
+        }
+
+        .hamburger{
+            cursor:pointer;
+        }
+
+        .hamburger-menu{
+            display:none;
+            position:absolute;
+            top:70px;
+            right:20px;
+            background:#1a1a1a;
+            border:1px solid #333;
+            border-radius:10px;
+            padding:15px;
+            min-width:220px;
+            z-index:1000;
+        }
+
+        .hamburger-menu a{
+            display:block;
+            color:white;
+            text-decoration:none;
+            padding:10px 0;
+            border-bottom:1px solid #333;
+        }
+
+        .hamburger-menu a:last-child{
+            border-bottom:none;
+        }
+
+        .hamburger-menu.show{
+            display:block;
+        }
+
+        .front-page-container{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            min-height:80vh;
+            padding:40px;
+        }
+
+        .side-button{
+            flex:1;
+            display:flex;
+            justify-content:center;
+        }
+
+        .front-page-center{
+            flex:1;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+        }
+
+        .hero-logo{
+            width:500px;
+            max-width:100%;
+            height:auto;
+        }
+
+        .btn{
+            padding:12px 24px;
+            background:#ff6600;
+            color:white;
+            text-decoration:none;
+            border:none;
+            border-radius:8px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+            margin-top:20px;
+        }
+
+        .btn:hover{
+            background:#ff4500;
+        }
+
+        /* SOCIAL MEDIA */
+        .social-section{
+            text-align:center;
+            padding:30px 20px;
+            background:#1a1a1a;
+        }
+
+        .social-section h2{
+            margin-bottom:20px;
+            color:orange;
+        }
+
+        .social-links{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .social-links a{
+            width:60px;
+            height:60px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:30px;
+            text-decoration:none;
+            background:#222;
+            border-radius:50%;
+            transition:0.3s;
+            border:1px solid #444;
+        }
+
+        .social-links a:hover{
+            transform:scale(1.1);
+            background:orange;
+        }
+
+        footer{
+            text-align:center;
+            padding:20px;
+            background:#000;
+        }
+
+        /* Mobile responsive */
+        @media (max-width:768px){
+            .front-page-container{
+                justify-content:center;
+                text-align:center;
+                padding:30px 20px;
+            }
+
+            .side-button{
+                display:none;
+            }
+
+            .hero-logo{
+                width:250px;
+            }
+
+            .navbar{
+                padding:15px 20px;
+            }
+
+            .social-links{
+                gap:15px;
+            }
+
+            .social-links a{
+                width:50px;
+                height:50px;
+                font-size:25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <a href="index.html" class="nav-brand">
+            <div style="font-size:1.5rem;">SMF GYM & SUPPLEMENTS</div>
+            <div style="font-size:0.8rem; color:orange;">
+                SRI BABU POWER LIFTING ACADEMY
+            </div>
+        </a>
+
+        <div class="nav-icons">
+            <span class="cart-icon" id="cartIcon">🛒</span>
+            <span class="hamburger" onclick="toggleMenu()">☰</span>
+        </div>
+
+        <!-- Hamburger Menu -->
+        <div class="hamburger-menu" id="menu">
+            <a href="index.html">Home</a>
+            <a href="gym.html">Memberships</a>
+            <a href="store.html">Supplements</a>
+            <a href="trainers.html">Trainers</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="diet.html">Sample Diet</a>
+            <a href="workout.html">Sample Workout</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+    </nav>
+
+    <!-- MAIN PAGE -->
+    <main class="front-page-container">
+
+        <!-- Left -->
+        <div class="side-button">
+            <a href="diet.html" class="btn">Sample Diet</a>
+        </div>
+
+        <!-- Center -->
+        <div class="front-page-center">
+            <img src="img/smf logo (1).png" alt="SMF Gym Logo" class="hero-logo">
+            <a href="store.html" class="btn">Supplements</a>
+        </div>
+
+        <!-- Right -->
+        <div class="side-button">
+            <a href="workout.html" class="btn">Sample Workout</a>
+        </div>
+
+    </main>
+
+    <!-- SOCIAL MEDIA ICONS -->
+    <section class="social-section">
+        <h2>Follow Us On</h2>
+        <div class="social-links">
+            <a href="https://instagram.com/" target="_blank" title="Instagram">📷</a>
+            <a href="https://facebook.com/" target="_blank" title="Facebook">📘</a>
+            <a href="https://wa.me/919999999999" target="_blank" title="WhatsApp">💬</a>
+            <a href="https://youtube.com/" target="_blank" title="YouTube">▶️</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 SMF Gym & Supplements. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("show");
+        }
+
+        if (window.location.pathname.includes("store.html")) {
+            document.getElementById("cartIcon").style.display = "inline";
+        }
+    </script>
+
+</body>
+</html>
