@@ -1,4 +1,4 @@
-// Shared Javascript for SMF Supplement Website - Floating & Full Animation Suite
+// Shared Javascript for SMF Supplement Website - Ultra Performance & Smooth Animations
 
 // --- CART LOGIC (localStorage) ---
 let cart = JSON.parse(localStorage.getItem('smf_cart')) || [];
@@ -26,9 +26,8 @@ function updateCartBadge() {
         badge.innerText = totalItems;
         badge.style.display = totalItems > 0 ? 'flex' : 'none';
         
-        // Trigger Pop animation
         badge.classList.remove('pop');
-        void badge.offsetWidth; // trigger reflow
+        void badge.offsetWidth;
         badge.classList.add('pop');
     });
 }
@@ -45,49 +44,48 @@ function showFloatingToast(name, price, img) {
         bottom: 30px;
         left: 30px;
         background: rgba(18, 24, 34, 0.95);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border: 1px solid rgba(255, 153, 0, 0.5);
-        box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 20px rgba(255, 153, 0, 0.3);
-        border-radius: 16px;
-        padding: 14px 20px;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+        border-radius: 14px;
+        padding: 12px 18px;
         display: flex;
         align-items: center;
-        gap: 15px;
+        gap: 12px;
         z-index: 3000;
         color: #fff;
         font-family: 'Inter', sans-serif;
-        transform: translateY(40px) scale(0.9);
+        transform: translateY(30px) scale(0.95);
         opacity: 0;
-        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform, opacity;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         pointer-events: none;
     `;
 
     toast.innerHTML = `
-        <div style="width: 44px; height: 44px; border-radius: 10px; background: rgba(255,153,0,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-            <img src="${img}" style="max-width: 32px; max-height: 32px; object-fit: contain;">
+        <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(255,153,0,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <img src="${img}" style="max-width: 28px; max-height: 28px; object-fit: contain;">
         </div>
         <div style="display: flex; flex-direction: column;">
             <span style="font-size: 11px; text-transform: uppercase; color: #ff9900; font-weight: 700; letter-spacing: 0.5px;">✓ Added to Cart</span>
-            <span style="font-size: 14px; font-weight: 700; color: #fff; line-height: 1.2;">${name}</span>
+            <span style="font-size: 13px; font-weight: 700; color: #fff; line-height: 1.2;">${name}</span>
             <span style="font-size: 12px; color: #a0aec0;">₹${price}</span>
         </div>
     `;
 
     document.body.appendChild(toast);
 
-    // Slide up into view
     requestAnimationFrame(() => {
         toast.style.opacity = '1';
         toast.style.transform = 'translateY(0) scale(1)';
     });
 
-    // Auto dismiss after 2.5 seconds
     setTimeout(() => {
         toast.style.opacity = '0';
-        toast.style.transform = 'translateY(20px) scale(0.95)';
-        setTimeout(() => toast.remove(), 400);
-    }, 2500);
+        toast.style.transform = 'translateY(15px) scale(0.95)';
+        setTimeout(() => toast.remove(), 300);
+    }, 2200);
 }
 
 // --- VIEW TOGGLE ---
@@ -155,12 +153,12 @@ function updateModalImage() {
     const counterEl = document.getElementById('imageCounter');
     if (imgEl) {
         imgEl.style.opacity = '0';
-        imgEl.style.transform = 'scale(0.9)';
+        imgEl.style.transform = 'scale(0.95)';
         setTimeout(() => {
             imgEl.src = modalImages[currentImageIndex];
             imgEl.style.opacity = '1';
             imgEl.style.transform = 'scale(1)';
-        }, 150);
+        }, 100);
     }
     if (counterEl) counterEl.innerText = `${currentImageIndex + 1} / ${modalImages.length}`;
 }
@@ -172,24 +170,30 @@ function changeImage(dir) {
     updateModalImage();
 }
 
-// --- CART PAGE LOGIC ---
+// --- CART / ORDER PAGE RENDERER (ULTRA STABLE & RESPONSIVE) ---
 function renderCartPage() {
     const container = document.getElementById('cartItemsList');
     const subtotalEl = document.getElementById('subtotal');
+    const grandTotalEl = document.getElementById('grandTotal');
+    const cartFooter = document.querySelector('.cart-footer');
     if (!container) return;
 
     if (cart.length === 0) {
         container.innerHTML = `
-            <div style="text-align:center; padding:60px 20px; background: rgba(22, 28, 38, 0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; margin: 30px auto; max-width: 600px;">
-                <div style="font-size: 50px; margin-bottom: 15px;">🛒</div>
-                <h3 style="color: #fff; font-size: 22px; margin-bottom: 8px;">Your Shopping Cart is Empty</h3>
-                <p style="color: #a0aec0; font-size: 14px; margin-bottom: 25px;">Explore our premium supplement catalog to gear up your training.</p>
-                <a href="products.html" class="btn-primary" style="display: inline-block; padding: 12px 30px; font-size: 16px; margin-top: 0;">Explore Products</a>
+            <div class="empty-cart-card">
+                <div class="empty-cart-icon">🛒</div>
+                <h3>Your Shopping Cart is Empty</h3>
+                <p>Explore our premium supplement catalog to gear up your training.</p>
+                <a href="products.html" class="btn-primary" style="display: inline-block; padding: 14px 32px; font-size: 16px; margin-top: 15px;">Explore Products</a>
             </div>
         `;
         if (subtotalEl) subtotalEl.innerText = '0';
+        if (grandTotalEl) grandTotalEl.innerText = '0';
+        if (cartFooter) cartFooter.style.display = 'none';
         return;
     }
+
+    if (cartFooter) cartFooter.style.display = 'block';
 
     let html = '';
     let grandTotal = 0;
@@ -199,26 +203,36 @@ function renderCartPage() {
         grandTotal += itemTotal;
         html += `
             <div class="cart-item">
-                <img src="${item.img}" alt="${item.name}">
-                <div class="cart-item-info">
-                    <h4>${item.name}</h4>
-                    <p class="price">₹${item.price}</p>
+                <div class="cart-item-media">
+                    <img src="${item.img}" alt="${item.name}">
+                </div>
+                <div class="cart-item-details">
+                    <h4 class="cart-item-title">${item.name}</h4>
+                    <p class="cart-item-unit-price">₹${item.price.toLocaleString('en-IN')} / unit</p>
                     <div class="qty-control">
-                        <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
-                        <span style="font-weight:700; color:#fff; padding:0 8px;">${item.qty}</span>
-                        <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                        <button class="qty-btn" onclick="updateQty(${index}, -1)" aria-label="Decrease quantity">-</button>
+                        <span class="qty-val">${item.qty}</span>
+                        <button class="qty-btn" onclick="updateQty(${index}, 1)" aria-label="Increase quantity">+</button>
                     </div>
                 </div>
-                <div style="text-align:right">
-                    <p style="font-weight:bold; color: var(--primary); font-size: 20px;">₹${itemTotal}</p>
-                    <button onclick="removeFromCart(${index})" style="background:rgba(255,0,0,0.1); border:1px solid rgba(255,0,0,0.3); color:#ff4d4d; border-radius:6px; padding:6px 12px; cursor:pointer; font-size:12px; margin-top:10px; transition: all 0.2s;">Remove</button>
+                <div class="cart-item-actions">
+                    <p class="cart-item-total">₹${itemTotal.toLocaleString('en-IN')}</p>
+                    <button class="btn-remove-item" onclick="removeFromCart(${index})">
+                        ✕ Remove
+                    </button>
                 </div>
             </div>
         `;
     });
 
     container.innerHTML = html;
-    if (subtotalEl) subtotalEl.innerText = grandTotal;
+    const formattedTotal = grandTotal.toLocaleString('en-IN');
+    if (subtotalEl) subtotalEl.innerText = formattedTotal;
+    if (grandTotalEl) grandTotalEl.innerText = formattedTotal;
+
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
 }
 
 function updateQty(index, change) {
@@ -243,10 +257,11 @@ function checkoutWhatsApp() {
     let msg = "🔥 *SMF GYM & SUPPLEMENTS ORDER* 🔥\n\n";
     let total = 0;
     cart.forEach((item, i) => {
-        msg += `${i + 1}. *${item.name}* (x${item.qty}) - ₹${item.price * item.qty}\n`;
-        total += item.price * item.qty;
+        const itemTotal = item.price * item.qty;
+        msg += `${i + 1}. *${item.name}* (x${item.qty}) - ₹${itemTotal.toLocaleString('en-IN')}\n`;
+        total += itemTotal;
     });
-    msg += `\n💰 *Grand Total: ₹${total}*\n\nPlease confirm availability & delivery details. Thank you!`;
+    msg += `\n💰 *Grand Total: ₹${total.toLocaleString('en-IN')}*\n\nPlease confirm product availability & dispatch details. Thank you!`;
 
     window.location.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
 }
@@ -255,7 +270,7 @@ function Products() {
     window.location.href = 'products.html';
 }
 
-// --- BACKGROUND CANVAS PARTICLES EFFECT ---
+// --- OPTIMIZED 60-120FPS BACKGROUND CANVAS PARTICLES ---
 function initBackgroundParticles() {
     if (document.getElementById('bgCanvas')) return;
 
@@ -263,38 +278,43 @@ function initBackgroundParticles() {
     canvas.id = 'bgCanvas';
     document.body.prepend(canvas);
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
 
+    let resizeTimeout;
     window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-    });
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(() => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }, 150);
+    }, { passive: true });
 
-    const numParticles = 40;
+    const numParticles = 25;
     const particles = [];
 
     for (let i = 0; i < numParticles; i++) {
         particles.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            radius: Math.random() * 2.5 + 0.5,
-            speedY: Math.random() * 0.4 + 0.1,
-            speedX: (Math.random() - 0.5) * 0.2,
-            alpha: Math.random() * 0.6 + 0.2,
-            color: Math.random() > 0.3 ? '#ff9900' : '#ffffff'
+            radius: Math.random() * 2 + 1,
+            speedY: Math.random() * 0.35 + 0.1,
+            speedX: (Math.random() - 0.5) * 0.15,
+            alpha: Math.random() * 0.5 + 0.2,
+            color: Math.random() > 0.35 ? 'rgba(255, 153, 0,' : 'rgba(255, 255, 255,'
         });
     }
 
     function animate() {
         ctx.clearRect(0, 0, width, height);
 
-        particles.forEach(p => {
+        for (let i = 0; i < numParticles; i++) {
+            const p = particles[i];
             p.y -= p.speedY;
             p.x += p.speedX;
 
-            if (p.y < 0) {
+            if (p.y < -10) {
                 p.y = height + 10;
                 p.x = Math.random() * width;
             }
@@ -304,54 +324,62 @@ function initBackgroundParticles() {
 
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = p.alpha;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = p.color;
+            ctx.fillStyle = p.color + p.alpha + ')';
             ctx.fill();
-        });
+        }
 
         requestAnimationFrame(animate);
     }
 
-    animate();
+    requestAnimationFrame(animate);
 }
 
-// --- 3D CARD TILT LEVITATION EFFECT ---
+// --- OPTIMIZED 3D CARD TILT LEVITATION EFFECT ---
 function init3DTiltEffect() {
     const tiltElements = document.querySelectorAll('.product-card, .category-card, .stat-item, .logo');
 
     tiltElements.forEach(el => {
+        let ticking = false;
+
         el.addEventListener('mousemove', e => {
-            const rect = el.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const rect = el.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
 
-            const rotateX = (-y / rect.height) * 12;
-            const rotateY = (x / rect.width) * 12;
+                    const rotateX = (-y / rect.height) * 10;
+                    const rotateY = (x / rect.width) * 10;
 
-            el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px) scale(1.03)`;
-        });
+                    el.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-6px) scale(1.02)`;
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
 
         el.addEventListener('mouseleave', () => {
-            el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)';
-        });
+            requestAnimationFrame(() => {
+                el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)';
+            });
+        }, { passive: true });
     });
 }
 
-// --- SCROLL REVEAL OBSERVER ---
+// --- LIGHTWEIGHT SCROLL REVEAL OBSERVER ---
 function initScrollReveal() {
-    const cards = document.querySelectorAll('.product-card, .category-card, .stat-item, .contact-container, .content-container, .social-bottom');
+    const cards = document.querySelectorAll('.product-card, .category-card, .stat-item, .contact-container, .content-container');
     
     cards.forEach((card, idx) => {
         card.classList.add('reveal-up');
-        card.style.transitionDelay = `${(idx % 4) * 0.08}s`;
+        card.style.transitionDelay = `${(idx % 4) * 0.05}s`;
     });
 
     const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('reveal-in');
+                observer.unobserve(entry.target);
             }
         });
     }, { threshold: 0.1 });
@@ -364,7 +392,6 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCartBadge();
     initBackgroundParticles();
 
-    // View mode set
     const storedView = localStorage.getItem('smf_view_mode');
     if (storedView) {
         setView(storedView);
@@ -376,16 +403,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Lucide icons
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();
     }
 
-    // Init animations
-    setTimeout(() => {
+    requestAnimationFrame(() => {
         init3DTiltEffect();
         initScrollReveal();
-    }, 100);
+    });
 });
 
 // Close modal on outside click

@@ -19,14 +19,28 @@
     </div>
 
     <div class="cart-list" id="cartItemsList">
-        <!-- Dynamic cart content loaded via script.js -->
+        <!-- Dynamic cart items rendered via script.js -->
     </div>
 
     <div class="cart-footer">
-        <h3>Subtotal: <span>₹<span id="subtotal">0</span></span></h3>
-        <button class="btn-order" onclick="checkoutWhatsApp()">Place Order via WhatsApp</button>
-        <div style="margin-top: 20px;">
-            <a href="products.html" style="color: var(--text-secondary); text-decoration: none; font-size: 14px; font-weight: 600; transition: color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--text-secondary)'">← Continue Shopping</a>
+        <div class="summary-row">
+            <span class="summary-label">Items Subtotal</span>
+            <span class="summary-val">₹<span id="subtotal">0</span></span>
+        </div>
+        <div class="summary-row delivery-row">
+            <span class="summary-label">Dispatch Status</span>
+            <span class="free-delivery-badge">⚡ Instant WhatsApp Order Confirmation</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row grand-total-row">
+            <span class="grand-total-label">Grand Total</span>
+            <span class="grand-total-val">₹<span id="grandTotal">0</span></span>
+        </div>
+        <button class="btn-order" onclick="checkoutWhatsApp()">
+            💬 Place Order via WhatsApp
+        </button>
+        <div class="continue-shopping-wrap">
+            <a href="products.html" class="continue-shopping-link">← Continue Shopping</a>
         </div>
     </div>
 
