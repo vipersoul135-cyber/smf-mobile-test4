@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMF Fitness Products - Categories</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="index.html" class="back-btn">⬅</a>
+        <h2>SMF SUPPLEMENTS</h2>
+    </div>
+
+    <h2 class="section-title">Select Category</h2>
+
+    <div class="list">
+        <div class="category-card" onclick="location.href='whey.html'">
+            <img src="img/whey/61ENBM9MPoL._AC_UL480_FMwebp_QL65_.webp" alt="Whey Protein" style="width: 100px; height: 100px; object-fit: contain; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)); transition: all 0.4s ease;">
+            <h3>Whey Protein</h3>
+        </div>
+
+        <div class="category-card" onclick="location.href='creatine.html'">
+            <img src="img/creatine/51iFEJMDnrL._AC_UL480_FMwebp_QL65_.webp" alt="Creatine" style="width: 100px; height: 100px; object-fit: contain; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)); transition: all 0.4s ease;">
+            <h3>Creatine</h3>
+        </div>
+
+        <div class="category-card" onclick="location.href='preworkout.html'">
+            <img src="img/pre/611WGyRMg8L._AC_SX644_CB1169409_QL70_.jpg" alt="Pre Workout" style="width: 100px; height: 100px; object-fit: contain; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)); transition: all 0.4s ease;">
+            <h3>Pre Workout</h3>
+        </div>
+
+        <div class="category-card" onclick="location.href='bcaa.html'">
+            <img src="img/bcca/51lMShdqW4L._AC_UL480_FMwebp_QL65_.webp" alt="BCAA" style="width: 100px; height: 100px; object-fit: contain; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)); transition: all 0.4s ease;">
+            <h3>BCAA</h3>
+        </div>
+
+        <div class="category-card" onclick="location.href='eaa.html'">
+            <img src="img/eaa/51qPxZ5iU+L._AC_UL480_FMwebp_QL65_.webp" alt="EAA" style="width: 100px; height: 100px; object-fit: contain; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)); transition: all 0.4s ease;">
+            <h3>EAA</h3>
+        </div>
+
+        <div class="category-card" onclick="location.href='gainer.html'">
+            <img src="img/mass gainer/51I+kxHCMQL._AC_UL480_FMwebp_QL65_.webp" alt="Mass Gainer" style="width: 100px; height: 100px; object-fit: contain; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)); transition: all 0.4s ease;">
+            <h3>Mass Gainer</h3>
+        </div>
+    </div>
+
+    <!-- Floating Cart Button -->
+    <div class="floating-cart" onclick="location.href='cart.html'">
+        <i data-lucide="shopping-cart"></i>
+        <div class="cart-badge" id="cartBadge">0</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
